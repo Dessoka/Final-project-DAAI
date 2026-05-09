@@ -1,0 +1,11 @@
+services:
+  fraud-api:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: fraud-detection-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../model/artifacts:/app/model/artifacts
+    restart: unless-stopped
